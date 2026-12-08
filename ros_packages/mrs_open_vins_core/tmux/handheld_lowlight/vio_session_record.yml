@@ -6,13 +6,12 @@ attach: true
 tmux_options: -f <%= `ros2 pkg prefix --share mrs_uav_core`.strip %>/config/tmux.conf
 # you can modify these
 startup_window: open_vins
-#pre_window: export UAV_NAME=uav1; export RMW_IMPLEMENTATION=rmw_zenoh_cpp
-pre_window: export UAV_NAME=uav1 && STAMP=$(date +%Y_%m_%d-%H_%M_%S)
+pre_window: export UAV_NAME=uav1 RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_zenoh_cpp} && STAMP=$(date +%Y_%m_%d-%H_%M_%S)
 windows:
   - router:
       layout: tiled
       panes:
-        - ros2 run rmw_zenoh_cpp rmw_zenohd
+        - if [ "$RMW_IMPLEMENTATION" = "rmw_zenoh_cpp" ]; then ros2 run rmw_zenoh_cpp rmw_zenohd; else echo "RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION, the zenoh router is not needed"; fi
   - bluefox:
       layout: tiled
       panes:
