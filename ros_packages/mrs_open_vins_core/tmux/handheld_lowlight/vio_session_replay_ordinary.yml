@@ -3,7 +3,7 @@ root: ./
 name: handheld_lowlight
 socket_name: mrs
 attach: true
-tmux_options: -f /etc/ctu-mrs/tmux.conf
+tmux_options: -f <%= `ros2 pkg prefix --share mrs_uav_core`.strip %>/config/tmux.conf
 # you can modify these
 startup_window: open_vins
 #pre_window: export UAV_NAME=uav1; export RMW_IMPLEMENTATION=rmw_zenoh_cpp
